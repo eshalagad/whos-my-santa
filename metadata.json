@@ -1,0 +1,6 @@
+{
+  "name": "MerryMatch Secret Santa",
+  "description": "A cozy, pastel Secret Santa gift exchange organizer with secure admin management, random private assignments, and shareable gift-reveal links for mobile and desktop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

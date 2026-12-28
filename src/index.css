@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #fffcfb;
+  --color-blush: #fde7ef;
+  --color-blush-deep: #b84268;
+  --color-blush-hover: #9f3357;
+  --color-baby-blue: #e4f2fc;
+  --color-baby-blue-ink: #2a5d7c;
+  --color-lavender: #efe9fc;
+  --color-lavender-ink: #5a4484;
+  --color-mint: #e4f6ee;
+  --color-mint-ink: #28644d;
+  --color-butter: #fcf5e6;
+  --color-butter-ink: #7d5b24;
+  --color-plum: #342b3a;
+  --color-plum-soft: #665b6f;
+  --color-line: #efe4ea;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fffcfb;
+    color: #342b3a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 70% 45% at 10% 0%, rgba(253, 231, 239, 0.52), transparent 70%),
+      radial-gradient(ellipse 65% 42% at 92% 6%, rgba(228, 242, 252, 0.58), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 50% 100%, rgba(239, 233, 252, 0.42), transparent 72%),
+      #fffcfb;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.soft-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #efe4ea;
+  box-shadow: 0 14px 36px -18px rgba(132, 99, 134, 0.16);
+}
+
+.soft-surface {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #f0e6ec;
+}
+
+.pastel-wash-art {
+  mix-blend-mode: multiply;
+}
+
+/* Falling Snow Animation */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 28px), 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-item {
+  position: fixed;
+  top: -2rem;
+  left: var(--flake-left, 50%);
+  animation: snowfall-drift var(--flake-duration, 16s) linear var(--flake-delay, 0s) infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Gift Box Animations */
+@keyframes gift-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes gift-wiggle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translate3d(-4px, -2px, 0) rotate(-6deg) scale(1.03);
+  }
+  30% {
+    transform: translate3d(4px, -4px, 0) rotate(6deg) scale(1.05);
+  }
+  45% {
+    transform: translate3d(-5px, -3px, 0) rotate(-7deg) scale(1.06);
+  }
+  60% {
+    transform: translate3d(5px, -5px, 0) rotate(7deg) scale(1.08);
+  }
+  80% {
+    transform: translate3d(0, -8px, 0) rotate(0deg) scale(1.12);
+  }
+}
+
+@keyframes reveal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 60px), var(--ty, -120px), 0) scale(1.05) rotate(var(--rot, 240deg));
+  }
+}
+
+.animate-gift-float {
+  animation: gift-float 4.2s ease-in-out infinite;
+}
+
+.animate-gift-wiggle {
+  animation: gift-wiggle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-reveal-pop {
+  animation: reveal-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.confetti-piece {
+  animation: confetti-burst 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-item,
+  .animate-gift-float,
+  .animate-gift-wiggle,
+  .confetti-piece {
+    animation: none !important;
+  }
+  .snowflake-item {
+    opacity: 0 !important;
+  }
+}
